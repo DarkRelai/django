@@ -1,0 +1,33 @@
+{% extends 'katalog/base.html' %}
+
+{% block content %}
+
+<h2>Smazat píseň</h2>
+
+<p>
+    Opravdu chceš smazat píseň
+    <strong>{{ pisen.nazev }}</strong>
+    od interpreta {{ hudebnik.jmeno }}?
+</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <button class="tlacitko nebezpecne" type="submit">
+        Ano, smazat
+    </button>
+
+    <a class="tlacitko" href="{% url 'hudebnik_detail' hudebnik.pk %}">
+        Zrušit
+    </a>
+
+</form>
+
+<p>
+    <a href="{% url 'hudebnik_detail' hudebnik.pk %}">
+        Zpět na hudebníka
+    </a>
+</p>
+
+{% endblock %}

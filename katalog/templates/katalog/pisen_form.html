@@ -1,0 +1,25 @@
+{% extends 'katalog/base.html' %}
+
+{% block content %}
+
+<h2>{{ nadpis }} – {{ hudebnik.jmeno }}</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button class="tlacitko" type="submit">
+        Uložit píseň
+    </button>
+
+</form>
+
+<p>
+    <a href="{% url 'hudebnik_detail' hudebnik.pk %}">
+        Zpět na hudebníka
+    </a>
+</p>
+
+{% endblock %}
